@@ -1,0 +1,41 @@
+﻿@model IEnumerable<MVC_Inventory_Clean.Models.StockTransaction>
+
+@{
+    ViewBag.Title = "Stock Transactions";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Stock Transactions</h2>
+        @Html.ActionLink("Add Stock Entry", "Create", null, new { @class = "btn btn-success" })
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>Product</th>
+                    <th>Transaction Type</th>
+                    <th>Quantity</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.Product != null ? item.Product.Name : "N/A")</td>
+                        <td>
+                            <span class="badge @(item.TransactionType == "IN" ? "bg-success" : "bg-danger")">
+                                @item.TransactionType
+                            </span>
+                        </td>
+                        <td>@item.Quantity</td>
+                        <td>@item.TransactionDate.ToString("dd-MM-yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

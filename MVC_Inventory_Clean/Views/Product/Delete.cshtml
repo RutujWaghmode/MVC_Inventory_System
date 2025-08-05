@@ -1,0 +1,30 @@
+﻿@model MVC_Inventory_Clean.Models.Product
+
+@{
+    ViewBag.Title = "Delete Product";
+}
+
+<h2>Delete Product</h2>
+
+<div>
+    <h4>Are you sure you want to delete this product?</h4>
+    <dl>
+        <dd>@Model.Name</dd>
+
+        <dt>Category</dt>
+        <dd>@(Model.Category != null ? Model.Category.Name : "N/A")</dd>
+
+       
+        <dt>Quantity</dt>
+        <dd>@Model.Quantity</dd>
+        <dt>Price</dt>
+        <dd>@Model.Price</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.HiddenFor(model => model.ProductId)
+        <button type="submit">Delete</button> |
+@Html.ActionLink("Cancel", "Index");
+}
+</div>

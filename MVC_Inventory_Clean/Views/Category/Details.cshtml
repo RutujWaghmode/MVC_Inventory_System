@@ -1,0 +1,10 @@
+﻿@model MVC_Inventory_Clean.Models.Category
+@{
+    ViewBag.Title = "Category Details";
+}
+<h2>Category Details</h2>
+<dl class="dl-horizontal">
+    <dt>Name</dt>
+    <dd>@Model.Name</dd>
+</dl>
+@Html.ActionLink("Back", "Index", null, new { @class = "btn btn-secondary" })

@@ -1,0 +1,41 @@
+﻿@model MVC_Inventory_Clean.Models.StockTransaction
+
+@{
+    ViewBag.Title = "Add Stock Entry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Add Stock Entry</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.ProductId)
+            @Html.DropDownList("ProductId", (SelectList)ViewBag.ProductId, "Select Product", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.ProductId)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.TransactionType)
+            @Html.DropDownListFor(m => m.TransactionType, new SelectList(new[] {
+                new { Value = "IN", Text = "Stock In" },
+                new { Value = "OUT", Text = "Stock Out" }
+            }, "Value", "Text"), "Select Type", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.TransactionType)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Quantity)
+            @Html.TextBoxFor(m => m.Quantity, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Quantity)
+        </div>
+
+        <div class="mb-3">
+            <input type="submit" value="Submit" class="btn btn-success" />
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        </div>
+    }
+</div>
